@@ -43,6 +43,7 @@ export interface TrelloCard {
   url: string;
   shortUrl: string;
   shortLink?: string;
+  idMembers?: string[];
   pos: number;
   idBoard: string;
   idList: string;

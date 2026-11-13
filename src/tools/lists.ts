@@ -108,7 +108,9 @@ export async function handleTrelloGetListCards(args: unknown) {
           id: member.id,
           fullName: member.fullName,
           username: member.username
-        })) || []
+        })) || [],
+        // Mit fields: ["idMembers"] abrufbar, ohne die Beschreibungen mitzuladen
+        ...(card.idMembers && { idMembers: card.idMembers })
       })),
       rateLimit: response.rateLimit
     };
