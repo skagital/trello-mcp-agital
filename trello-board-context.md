@@ -1,5 +1,5 @@
 # Trello Board Context: Product Backlog
-<!-- Auto-generated: 2026-11-23 17:20 UTC | Board-ID: 56a7e3b1ed97adbf2a2515d9 -->
+<!-- Auto-generated: 2026-11-30 18:18 UTC | Board-ID: 56a7e3b1ed97adbf2a2515d9 -->
 <!-- URL: https://trello.com/b/z4uNiV0v/product-backlog -->
 <!-- Dieses File wird automatisch generiert. Nicht manuell editieren. -->
 
@@ -36,6 +36,7 @@ Nutze diese IDs direkt bei Trello MCP Calls, ohne vorher das Board abzufragen.
 | On hold | 5d78f4e7be48cb0df554e554 | red_light |
 | Rework necessary | 65538e18b52f52938357f1ca | pink_light |
 | GuideLite | 63c11d14e7e970014c91ced2 | purple_dark |
+| esypellets | 6b07d9b821764f14fee027a5 | lime |
 
 ## Team-Mitglieder
 
