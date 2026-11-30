@@ -1,3 +1,4 @@
+import { isAbsolute } from 'node:path';
 import { z } from 'zod';
 
 const trelloIdSchema = z.string().min(1, 'ID must not be empty');
@@ -229,6 +230,15 @@ export const cardAttachmentSchema = z.object({
   attachmentId: trelloIdSchema
 });
 
+// Both IDs can end up in the file path, so they are checked like the input schema of the tool
+const trelloPathIdSchema = z.string().regex(/^[a-zA-Z0-9]{1,24}$/, 'ID must be 1 to 24 letters or digits');
+
+export const downloadAttachmentSchema = cardAttachmentSchema.extend({
+  cardId: trelloPathIdSchema,
+  attachmentId: trelloPathIdSchema,
+  directory: z.string().refine(isAbsolute, 'Directory must be an absolute path').optional()
+});
+
 // ── Validation Functions ───────────────────────────────────────────
 
 export function validateCreateChecklist(data: unknown) {
@@ -264,7 +274,7 @@ export function validateDeleteAttachment(data: unknown) {
 }
 
 export function validateDownloadAttachment(data: unknown) {
-  return cardAttachmentSchema.parse(data);
+  return downloadAttachmentSchema.parse(data);
 }
 
 export function formatValidationError(error: z.ZodError): string {
