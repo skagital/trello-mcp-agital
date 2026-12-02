@@ -18,6 +18,9 @@ const DEFAULT_EXCLUDED_LISTS = ['DONE'];
 const PAGE_SIZE = 1000;
 const MAX_PAGES = 10;
 const EXCERPT_LENGTH = 300;
+// Kurze Erwähnung ohne Fragezeichen gilt als Statusmeldung. Devs stellen Fragen oft ohne „?“
+// als Vorschlag mit Widerspruchsfrist, die sind lang. Gemessen am 02.12.2026 am Product Backlog.
+const HINT_MAX_LENGTH = 200;
 
 type Mode = 'adressiert' | 'alle_fragen';
 
@@ -73,7 +76,7 @@ export const trelloOpenQuestionsTool: Tool = {
       modus: {
         type: 'string',
         enum: ['adressiert', 'alle_fragen'],
-        description: '"adressiert" (default): only comments that mention the person by @username or first name. Each one is marked "adressiert" if it contains a question mark, otherwise "hinweis" (status note or proposal without a question). "alle_fragen": additionally every comment with a question mark after the person\'s last comment, marked as "möglich"'
+        description: '"adressiert" (default): only comments that mention the person by @username or first name. A short mention (under 200 characters) without a question mark is marked "hinweis" (status note), every other mention "adressiert" (question, proposal or deviation to decide on). "alle_fragen": additionally every comment with a question mark after the person\'s last comment, marked as "möglich"'
       }
     },
     required: ['apiKey', 'token']
@@ -213,10 +216,11 @@ export async function handleTrelloOpenQuestions(args: unknown) {
       for (const entry of after) {
         const addressed = patterns.some(pattern => pattern.test(entry.text));
         const hasQuestionMark = entry.text.includes('?');
+        const isShortNote = !hasQuestionMark && entry.text.trim().length < HINT_MAX_LENGTH;
         const possible = !addressed && mode === 'alle_fragen' && hasQuestionMark;
         if (addressed || possible) {
           questions.push({
-            art: addressed ? (hasQuestionMark ? 'adressiert' : 'hinweis') : 'möglich',
+            art: addressed ? (isShortNote ? 'hinweis' : 'adressiert') : 'möglich',
             von: entry.authorName || entry.authorUsername,
             datum: entry.date,
             text: excerpt(entry.text),
@@ -242,7 +246,7 @@ export async function handleTrelloOpenQuestions(args: unknown) {
 
     const withQuestion = results.filter(card => card.fragen.some(q => q.art === 'adressiert')).length;
     const result = {
-      summary: `${results.length} card(s) with open comments to ${member.fullName} (@${member.username}) since ${since.slice(0, 10)}, ${withQuestion} of them with a question mark`,
+      summary: `${results.length} card(s) with open comments to ${member.fullName} (@${member.username}) since ${since.slice(0, 10)}, ${withQuestion} of them with a question or proposal (adressiert)`,
       person: { id: member.id, username: member.username, fullName: member.fullName },
       boardId,
       seit: since,
