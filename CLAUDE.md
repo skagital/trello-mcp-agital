@@ -27,7 +27,7 @@ Das Board nutzt das Power-Up Hello Epics. Ein Child ist ein Karten-Link-Anhang a
 
 ## Offene Fragen an mich
 
-`trello_offene_fragen` lädt alle Kommentare des Boards seit `seit` (Standard 30 Tage) in einem Abruf und liefert die Karten, auf denen jemand Sören per `@sk_esy` oder Vornamen angesprochen hat und Sören danach nicht kommentiert hat. DONE und archivierte Karten fallen raus. `modus: "alle_fragen"` nimmt jede Frage mit „?“ nach Sörens letzter Antwort dazu, markiert als „möglich“. Nie Kommentare Karte für Karte lesen.
+`trello_offene_fragen` lädt alle Kommentare des Boards seit `seit` (Standard 30 Tage) in einem Abruf und liefert die Karten, auf denen jemand Sören per `@sk_esy` oder Vornamen angesprochen hat und Sören danach nicht kommentiert hat. DONE und archivierte Karten fallen raus. Erwähnungen mit „?“ heißen `adressiert`, ohne „?“ `hinweis` (Statusmeldung oder Vorschlag mit Widerspruchsfrist). `modus: "alle_fragen"` nimmt jede Frage mit „?“ nach Sörens letzter Antwort dazu, markiert als „möglich“. Nie Kommentare Karte für Karte lesen.
 
 ## Meine PBIs finden
 

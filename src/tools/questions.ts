@@ -73,7 +73,7 @@ export const trelloOpenQuestionsTool: Tool = {
       modus: {
         type: 'string',
         enum: ['adressiert', 'alle_fragen'],
-        description: '"adressiert" (default): only comments that mention the person by @username or first name. "alle_fragen": additionally every comment with a question mark after the person\'s last comment, marked as "möglich"'
+        description: '"adressiert" (default): only comments that mention the person by @username or first name. Each one is marked "adressiert" if it contains a question mark, otherwise "hinweis" (status note or proposal without a question). "alle_fragen": additionally every comment with a question mark after the person\'s last comment, marked as "möglich"'
       }
     },
     required: ['apiKey', 'token']
@@ -212,10 +212,11 @@ export async function handleTrelloOpenQuestions(args: unknown) {
       const questions = [];
       for (const entry of after) {
         const addressed = patterns.some(pattern => pattern.test(entry.text));
-        const possible = !addressed && mode === 'alle_fragen' && entry.text.includes('?');
+        const hasQuestionMark = entry.text.includes('?');
+        const possible = !addressed && mode === 'alle_fragen' && hasQuestionMark;
         if (addressed || possible) {
           questions.push({
-            art: addressed ? 'adressiert' : 'möglich',
+            art: addressed ? (hasQuestionMark ? 'adressiert' : 'hinweis') : 'möglich',
             von: entry.authorName || entry.authorUsername,
             datum: entry.date,
             text: excerpt(entry.text),
@@ -239,8 +240,9 @@ export async function handleTrelloOpenQuestions(args: unknown) {
 
     results.sort((a, b) => a.aeltesteOffeneFrage.localeCompare(b.aeltesteOffeneFrage));
 
+    const withQuestion = results.filter(card => card.fragen.some(q => q.art === 'adressiert')).length;
     const result = {
-      summary: `${results.length} card(s) with open questions to ${member.fullName} (@${member.username}) since ${since.slice(0, 10)}`,
+      summary: `${results.length} card(s) with open comments to ${member.fullName} (@${member.username}) since ${since.slice(0, 10)}, ${withQuestion} of them with a question mark`,
       person: { id: member.id, username: member.username, fullName: member.fullName },
       boardId,
       seit: since,
