@@ -25,6 +25,10 @@ Das Board nutzt das Power-Up Hello Epics. Ein Child ist ein Karten-Link-Anhang a
 - `trello_add_epic_children` / `trello_remove_epic_child`: Zuordnung setzen oder lösen
 - `trello_move_epic`: Epic in eine Spalte schieben, Children aus „In Vorbereitung“ wandern mit; erst mit `dryRun: true` zeigen
 
+## Offene Fragen an mich
+
+`trello_offene_fragen` lädt alle Kommentare des Boards seit `seit` (Standard 30 Tage) in einem Abruf und liefert die Karten, auf denen jemand Sören per `@sk_esy` oder Vornamen angesprochen hat und Sören danach nicht kommentiert hat. DONE und archivierte Karten fallen raus. `modus: "alle_fragen"` nimmt jede Frage mit „?“ nach Sörens letzter Antwort dazu, markiert als „möglich“. Nie Kommentare Karte für Karte lesen.
+
 ## Meine PBIs finden
 
 Nutze `trello_search` mit query `@me` und boardIds `["56a7e3b1ed97adbf2a2515d9"]`.

@@ -599,6 +599,48 @@ export class TrelloClient {
   }
 
   /**
+   * Kommentare eines ganzen Boards seit einem Zeitpunkt, neueste zuerst, höchstens 1000 je Seite.
+   * Zum Blättern `before` auf die ID der ältesten Action der vorigen Seite setzen.
+   */
+  async getBoardCommentActions(boardId: string, options: {
+    since: string;
+    before?: string;
+    limit?: number;
+  }): Promise<TrelloApiResponse<any[]>> {
+    const params: Record<string, string> = {
+      filter: 'commentCard',
+      since: options.since,
+      limit: String(options.limit ?? 1000),
+      fields: 'id,date,data,idMemberCreator',
+      memberCreator: 'true',
+      memberCreator_fields: 'fullName,username'
+    };
+    if (options.before) {
+      params.before = options.before;
+    }
+
+    return this.makeRequest<any[]>(
+      `/boards/${boardId}/actions`,
+      { params, timeout: 30000 },
+      `Get comment actions for board ${boardId}`
+    );
+  }
+
+  /** Offene Karten eines Boards nur mit Name, Liste und Kurzlink. */
+  async getBoardCardsBasic(boardId: string): Promise<TrelloApiResponse<TrelloCard[]>> {
+    return this.makeRequest<TrelloCard[]>(
+      `/boards/${boardId}/cards`,
+      {
+        params: {
+          filter: 'open',
+          fields: 'name,idList,shortUrl,closed'
+        }
+      },
+      `Get basic cards in board ${boardId}`
+    );
+  }
+
+  /**
    * Alle offenen Karten eines Boards mit Liste, shortLink und den URLs ihrer Anhänge.
    * Grundlage für die Epic-Suche: Hello Epics speichert Children als Karten-Link-Anhang am Epic.
    */

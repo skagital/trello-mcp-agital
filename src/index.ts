@@ -79,10 +79,12 @@ import {
   trelloMoveEpicTool, handleTrelloMoveEpic
 } from './tools/epics.js';
 
+import { trelloOpenQuestionsTool, handleTrelloOpenQuestions } from './tools/questions.js';
+
 const server = new Server(
   {
     name: 'trello-agital',
-    version: '1.6.0',
+    version: '1.7.0',
   },
   {
     capabilities: {
@@ -115,7 +117,9 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
       // Epics (Hello Epics)
       trelloGetEpicChildrenTool, trelloFindEpicTool,
       trelloAddEpicChildrenTool, trelloRemoveEpicChildTool,
-      trelloMoveEpicTool
+      trelloMoveEpicTool,
+      // Offene Fragen
+      trelloOpenQuestionsTool
     ]
   };
 });
@@ -167,6 +171,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
     case 'trello_add_epic_children': return await handleTrelloAddEpicChildren(argsWithCredentials);
     case 'trello_remove_epic_child': return await handleTrelloRemoveEpicChild(argsWithCredentials);
     case 'trello_move_epic': return await handleTrelloMoveEpic(argsWithCredentials);
+    case 'trello_offene_fragen': return await handleTrelloOpenQuestions(argsWithCredentials);
     default: throw new Error(`Unknown tool: ${name}`);
   }
 });

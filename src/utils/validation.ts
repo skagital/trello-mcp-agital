@@ -106,6 +106,23 @@ export const removeCardLabelSchema = z.object({
   labelId: trelloIdSchema
 });
 
+export const openQuestionsSchema = z.object({
+  apiKey: z.string().min(1, 'API key is required'),
+  token: z.string().min(1, 'Token is required'),
+  boardId: trelloIdSchema.optional(),
+  seit: z.union([
+    z.number().int().min(1).max(365),
+    z.string().regex(/^\d{4}-\d{2}-\d{2}/, 'seit must be a date like 2026-11-01 or a number of days')
+  ]).optional(),
+  person: z.string().min(1).optional(),
+  ohneListen: z.array(z.string().min(1)).optional(),
+  modus: z.enum(['adressiert', 'alle_fragen']).optional()
+});
+
+export function validateOpenQuestions(data: unknown) {
+  return openQuestionsSchema.parse(data);
+}
+
 export function validateCredentials(data: unknown) {
   return credentialsSchema.parse(data);
 }

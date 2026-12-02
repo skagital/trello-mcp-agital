@@ -45,6 +45,7 @@
     {"name": "trello_add_comment", "description": "Kommentar hinzufuegen"},
     {"name": "trello_update_comment", "description": "Kommentartext ersetzen"},
     {"name": "trello_delete_comment", "description": "Kommentar loeschen"},
+    {"name": "trello_offene_fragen", "description": "Karten mit offenen Fragen an eine Person, ein Abruf je Board"},
     {"name": "trello_create_checklist", "description": "Checklist auf Karte anlegen"},
     {"name": "trello_add_checklist_item", "description": "Item zu Checklist hinzufuegen"},
     {"name": "trello_update_checklist_item", "description": "Checklist-Item bearbeiten oder abhaken"},
